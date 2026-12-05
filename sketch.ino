@@ -1,28 +1,23 @@
 const int LDR_PIN = A0;
 const int LED_PIN = 9;
 
-// Adjust this threshold after checking the sensor readings in Serial Monitor.
-const int DARK_THRESHOLD = 600;
-
 void setup() {
   pinMode(LED_PIN, OUTPUT);
   Serial.begin(9600);
 }
 
 void loop() {
-  int lightValue = analogRead(LDR_PIN);
+  int sensorValue = analogRead(LDR_PIN);
 
-  Serial.print("LDR reading: ");
-  Serial.println(lightValue);
+  Serial.print("Sensor Reading: ");
+  Serial.println(sensorValue);
 
-  // This condition assumes the sensor reading becomes HIGH in darkness.
-  // If your simulator shows the opposite, change '>' to '<'.
-  if (lightValue > DARK_THRESHOLD) {
+  if (sensorValue > 200) {
     digitalWrite(LED_PIN, HIGH);
-    Serial.println("Dark: LED ON");
+    Serial.println("LED ON");
   } else {
     digitalWrite(LED_PIN, LOW);
-    Serial.println("Bright: LED OFF");
+    Serial.println("LED OFF");
   }
 
   delay(500);
