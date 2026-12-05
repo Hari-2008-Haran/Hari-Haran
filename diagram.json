@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Automatic Night Lamp",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -20,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": 150,
+      "left": 260,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 190,
+      "left": 180,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    ["uno:5V", "ldr:VCC", "red", []],
+    ["uno:GND.1", "ldr:GND", "black", []],
+    ["uno:A0", "ldr:AO", "green", []],
+    ["uno:9", "r1:1", "blue", []],
+    ["r1:2", "led:A", "blue", []],
+    ["led:C", "uno:GND.2", "black", []]
+  ],
+  "dependencies": {}
+}
